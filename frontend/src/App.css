@@ -1,0 +1,180 @@
+:root {
+  --bg-dark: #050510;
+  --glass-panel: rgba(20, 30, 45, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --neon-blue: #00d9f7;
+  --neon-glow: 0 0 10px rgba(0, 217, 247, 0.4);
+  --text-main: #eefbff;
+  --text-muted: #8ca0b0;
+  --danger: #ff2a6d;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  /* Fond futuriste abstrait */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0, 217, 247, 0.1) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(100, 0, 255, 0.1) 0%, transparent 20%);
+  color: var(--text-main);
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+}
+
+/* LAYOUT PRINCIPAL */
+.app-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR GAUCHE */
+.sidebar {
+  width: 250px;
+  background: rgba(10, 15, 25, 0.8);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--neon-blue);
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+  text-shadow: var(--neon-glow);
+}
+
+.nav-item {
+  padding: 15px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 12px;
+  color: var(--text-muted);
+  transition: 0.3s;
+  font-weight: 600;
+  display: flex; /* Pour aligner icone et texte si besoin */
+  align-items: center;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.nav-item.active {
+  background: rgba(0, 217, 247, 0.1);
+  color: var(--neon-blue);
+  border: 1px solid rgba(0, 217, 247, 0.2);
+  box-shadow: var(--neon-glow);
+}
+
+/* CONTENU DROITE */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* CARTES GLASSMORPHISM */
+.glass-card {
+  background: var(--glass-panel);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px; /* ARRONDI ICI */
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  margin-bottom: 25px;
+}
+
+/* BOUTONS MODERNES */
+.btn-primary {
+  background: linear-gradient(135deg, #00d9f7 0%, #007af7 100%);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 122, 247, 0.3);
+  transition: transform 0.2s;
+  width: 100%;
+}
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* INPUTS */
+input, select {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 15px;
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  margin-top: 10px;
+  outline: none;
+}
+input:focus { border-color: var(--neon-blue); }
+
+/* UTILITAIRES */
+.clickable-balance {
+  cursor: pointer;
+  transition: 0.2s;
+}
+.clickable-balance:hover {
+  transform: scale(1.02);
+  text-shadow: 0 0 15px var(--neon-blue);
+}
+.hidden-key {
+  font-family: monospace;
+  background: #111;
+  padding: 15px;
+  border-radius: 8px;
+  word-break: break-all;
+  border: 1px solid #333;
+}
+
+/* NOTIFICATION TOAST */
+.toast-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(0, 20, 30, 0.95);
+  border: 1px solid var(--neon-blue);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 217, 247, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 600;
+  transform: translateY(100px); /* Caché en bas par défaut */
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast.success { border-color: #00ff88; box-shadow: 0 0 20px rgba(0, 255, 136, 0.2); }
+.toast.error { border-color: #ff2a6d; box-shadow: 0 0 20px rgba(255, 42, 109, 0.2); }

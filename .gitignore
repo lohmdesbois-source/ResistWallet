@@ -1,0 +1,20 @@
+# --- Sécurité (TRES IMPORTANT) ---
+keystore/
+*.key
+*.pem
+
+# --- Wails / Go ---
+build/bin/
+/frontend/dist
+/frontend/wailsjs/
+go.sum
+
+# --- Node / Frontend ---
+frontend/node_modules/
+frontend/.docusaurus
+frontend/.cache
+.DS_Store
+
+# --- Editeurs ---
+.vscode/
+.idea/
